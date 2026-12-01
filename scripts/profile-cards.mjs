@@ -10,7 +10,6 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const DANTE_PNG = readFileSync(join(HERE, '..', 'assets', 'sprite', 'dante-0.png')).toString('base64');
 const [user = 'EricLps', outDir = 'dist'] = process.argv.slice(2);
 
 // ---------- paleta (a mesma do README) ----------
@@ -163,25 +162,12 @@ function statsCard(d) {
   <svg x="26" y="${y - 12}" width="15" height="15" viewBox="0 0 16 16">${ICONS[icon]}</svg>
   <text x="50" y="${y}" fill="${C.lilac}" font-size="13.5">${label}</text>
 </g>
-${countUp(value, delay + 0.15, 1.1, `x="190" y="${y}" fill="${C.text}" font-size="13.5" font-weight="700" text-anchor="end"`)}`;
+${countUp(value, delay + 0.15, 1.1, `x="${W - 26}" y="${y}" fill="${C.text}" font-size="13.5" font-weight="700" text-anchor="end"`)}`;
   }).join('\n');
 
-  const css = `
-.halo{transform-origin:308px 98px;animation:halo 3.2s ease-in-out infinite}
-@keyframes halo{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.7;transform:scale(1.08)}}
-.bob{animation:bob 1.8s ease-in-out infinite alternate}
-@keyframes bob{from{transform:translateY(5px)}to{transform:translateY(-5px)}}
-.flap{transform-box:fill-box;transform-origin:50% 60%;animation:flap .5s steps(1) infinite}
-@keyframes flap{0%{transform:scale(1,1)}50%{transform:scale(.92,.55)}}`;
-
-  return card(W, H, `Estatísticas de ${user}`, css, `
+  return card(W, H, `Estatísticas de ${user}`, '', `
 <text class="fade" x="26" y="34" fill="${C.purple}" font-size="18" font-weight="600">Estatísticas</text>
-${body}
-<defs><radialGradient id="h"><stop offset="0" stop-color="${C.purple}" stop-opacity=".55"/><stop offset="1" stop-color="${C.purple}" stop-opacity="0"/></radialGradient></defs>
-<circle class="halo" cx="308" cy="98" r="62" fill="url(#h)"/>
-<g class="fade" style="animation-delay:.4s">
-  <image x="262" y="40" width="100" height="97" href="data:image/png;base64,${DANTE_PNG}" style="image-rendering:pixelated"/>
-</g>`);
+${body}`);
 }
 
 // ---------- 4. card de linguagens por repositório ----------
