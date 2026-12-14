@@ -8,7 +8,6 @@
 </p>
 
 ## Sobre mim
-
 Desenvolvedor back-end com foco em **Java** e **Spring Boot**, estudante de Análise e Desenvolvimento de Sistemas na Universidade Cruzeiro do Sul.
 
 - Experiência com integrações de marketplaces (Mercado Livre, Shopee e TikTok Shop)
@@ -17,7 +16,6 @@ Desenvolvedor back-end com foco em **Java** e **Spring Boot**, estudante de Aná
 - Procurando vaga **júnior back-end Java ou fullstack**
 
 ## Stack
-
 <p>
   <img src="https://skillicons.dev/icons?i=java,spring,postgres,mysql,ts,js,react,angular,nodejs,docker,git,linux&theme=dark" alt="Java, Spring, PostgreSQL, MySQL, TypeScript, JavaScript, React, Angular, Node.js, Docker, Git, Linux"/>
 </p>
